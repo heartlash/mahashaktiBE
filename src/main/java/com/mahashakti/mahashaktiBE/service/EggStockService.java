@@ -30,6 +30,7 @@ public class EggStockService {
         EggStockEntity eggStockEntity = new EggStockEntity();
         BeanUtils.copyProperties(eggStock, eggStockEntity);
 
+        eggStockEntity.setChangeCategory(dataService.getEggStockChangeCategoryById(eggStock.getChangeCategoryId()));
         eggStockEntity.setCount(eggStock.getAdded() ? eggStock.getCount() : -eggStock.getCount());
         eggStockEntity.setEggType(dataService.getEggTypeById(eggStock.getEggTypeId()));
 
@@ -74,6 +75,9 @@ public class EggStockService {
         EggTypeEntity eggTypeEntity = eggStockEntityInDb.getEggType();
 
         BeanUtils.copyProperties(eggStock, eggStockEntityInDb, "createdBy", "createdAt");
+
+        if(!eggStock.getChangeCategoryId().equals(eggStockEntityInDb.getChangeCategory().getId()))
+            eggStockEntityInDb.setChangeCategory(dataService.getEggStockChangeCategoryById(eggStock.getChangeCategoryId()));
 
         eggStockEntityInDb.setCount(eggStock.getAdded() ? eggStock.getCount() : -eggStock.getCount());
         eggStockEntityInDb.setEggType(dataService.getEggTypeById(eggStock.getEggTypeId()));

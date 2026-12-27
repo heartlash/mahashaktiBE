@@ -2,13 +2,15 @@ package com.mahashakti.mahashaktiBE.service;
 
 import com.mahashakti.mahashaktiBE.constants.EggType;
 import com.mahashakti.mahashaktiBE.entities.MaterialPurchaseEntity;
+import com.mahashakti.mahashaktiBE.entities.AdditionalRevenueEntity;
 import com.mahashakti.mahashaktiBE.entities.OperationalExpenseEntity;
 import com.mahashakti.mahashaktiBE.entities.ProductionEntity;
-import com.mahashakti.mahashaktiBE.entities.SaleEntity;
+import com.mahashakti.mahashaktiBE.entities.EggSaleEntity;
 import com.mahashakti.mahashaktiBE.entities.EggStockEntity;
 import com.mahashakti.mahashaktiBE.repository.EggStockRepository;
+import com.mahashakti.mahashaktiBE.repository.AdditionalRevenueRepository;
 import com.mahashakti.mahashaktiBE.repository.ProductionRepository;
-import com.mahashakti.mahashaktiBE.repository.SaleRepository;
+import com.mahashakti.mahashaktiBE.repository.EggSaleRepository;
 import com.mahashakti.mahashaktiBE.utils.Helper;
 import com.mahashakti.mahashaktiBE.utils.MaterialStockCalculator;
 import com.mahashakti.mahashaktiBe.model.EggCount;
@@ -25,7 +27,6 @@ import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 
 import java.math.BigDecimal;
-import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.util.Calendar;
 import java.util.Date;
@@ -44,7 +45,8 @@ public class AnalyticsService {
 
     private final MaterialPurchaseService materialPurchaseService;
     private final OperationalExpenseService operationalExpenseService;
-    private final SaleRepository saleRepository;
+    private final EggSaleRepository eggSaleRepository;
+    private final AdditionalRevenueRepository additionalRevenueRepository;
     private final ProductionRepository productionRepository;
     private final DataService dataService;
     private final FlockService flockService;
@@ -68,21 +70,31 @@ public class AnalyticsService {
         BigDecimal operationalExpenseAmount = operationalExpenseService.getAllOperationalExpenses(startDate, endDate, null)
                 .stream().map(OperationalExpenseEntity::getAmount).reduce(BigDecimal.ZERO, BigDecimal::add);
 
-        BigDecimal saleAmount = BigDecimal.ZERO;
+        BigDecimal eggSaleAmount = BigDecimal.ZERO;
+        BigDecimal additionalRevenueAmount = BigDecimal.ZERO;
         BigDecimal creditAmount = BigDecimal.ZERO;
 
-        List<SaleEntity> sales = saleRepository.findBySaleDateBetween(startDate, endDate);
+        List<EggSaleEntity> eggSales = eggSaleRepository.findBySaleDateBetween(startDate, endDate);
 
-        for (SaleEntity saleEntity : sales) {
-            if (!saleEntity.getPaid())
-                creditAmount = creditAmount.add(saleEntity.getAmount().subtract(saleEntity.getPaidAmount()));
-            saleAmount = saleAmount.add(saleEntity.getAmount());
+        for (EggSaleEntity eggSaleEntity : eggSales) {
+            if (!eggSaleEntity.getPaid())
+                creditAmount = creditAmount.add(eggSaleEntity.getAmount().subtract(eggSaleEntity.getPaidAmount()));
+            eggSaleAmount = eggSaleAmount.add(eggSaleEntity.getAmount());
         }
 
+        List<AdditionalRevenueEntity> additionalRevenues = additionalRevenueRepository.findBySaleDateBetween(startDate, endDate);
+        for (AdditionalRevenueEntity additionalRevenueEntity : additionalRevenues) {
+            additionalRevenueAmount = additionalRevenueAmount.add(additionalRevenueEntity.getAmount());
+        }
+
+        BigDecimal totalSaleAmount = eggSaleAmount.add(additionalRevenueAmount);
+
         ProjectedProfits projectedProfits = new ProjectedProfits();
-        projectedProfits.setProfit(saleAmount.subtract(materialPurchaseExpenseAmount.add(operationalExpenseAmount)));
+        projectedProfits.setProfit(totalSaleAmount.subtract(materialPurchaseExpenseAmount.add(operationalExpenseAmount)));
         projectedProfits.setCredits(creditAmount);
-        projectedProfits.setSaleAmount(saleAmount);
+        projectedProfits.setEggSaleAmount(eggSaleAmount);
+        projectedProfits.setAdditionalRevenue(additionalRevenueAmount);
+        projectedProfits.setTotalSaleAmount(totalSaleAmount);
         projectedProfits.setMaterialPurchaseExpenses(materialPurchaseExpenseAmount);
         projectedProfits.setOperationalExpenses(operationalExpenseAmount);
 
@@ -139,17 +151,17 @@ public class AnalyticsService {
                     gradeBProductionCount += productionEntity.getBrokenCount() - productionEntity.getWasteCount();
                 }
 
-                List<SaleEntity> allSales = saleRepository.findBySaleDateBetween(
+                List<EggSaleEntity> allEggSales = eggSaleRepository.findBySaleDateBetween(
                         new GregorianCalendar(1970, Calendar.JANUARY, 1).getTime(), new Date());
 
                 Integer gradeASaleCount = 0;
                 Integer gradeBSaleCount = 0;
 
-                for(SaleEntity saleEntity : allSales) {
-                    if(Objects.equals(saleEntity.getEggType().getName(), EggType.GRADE_B.name()))
-                        gradeBSaleCount += saleEntity.getSoldCount();
+                for(EggSaleEntity eggSaleEntity : allEggSales) {
+                    if(Objects.equals(eggSaleEntity.getEggType().getName(), EggType.GRADE_B.name()))
+                        gradeBSaleCount += eggSaleEntity.getSoldCount();
                     else
-                        gradeASaleCount += saleEntity.getSoldCount();
+                        gradeASaleCount += eggSaleEntity.getSoldCount();
                 }
 
                 currentEggStockCountMap.put(EggType.GRADE_A.name(),
@@ -205,13 +217,13 @@ public class AnalyticsService {
                         gradeBProductionCount += productionEntity.getBrokenCount() - productionEntity.getWasteCount();
                     }
 
-                    List<SaleEntity> allSales = saleRepository.findBySaleDateBetween(
+                    List<EggSaleEntity> allSales = eggSaleRepository.findBySaleDateBetween(
                             new GregorianCalendar(1970, Calendar.JANUARY, 1).getTime(), currentDate);
 
                     Integer gradeASaleCount = 0;
                     Integer gradeBSaleCount = 0;
 
-                    for (SaleEntity saleEntity : allSales) {
+                    for (EggSaleEntity saleEntity : allSales) {
                         if (Objects.equals(saleEntity.getEggType().getName(), EggType.GRADE_B.name()))
                             gradeBSaleCount += saleEntity.getSoldCount();
                         else

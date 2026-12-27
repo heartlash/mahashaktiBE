@@ -1,13 +1,13 @@
 package com.mahashakti.mahashaktiBE.service;
 
 
+import com.mahashakti.mahashaktiBE.entities.EggSaleEntity;
 import com.mahashakti.mahashaktiBE.entities.PaymentsEntity;
-import com.mahashakti.mahashaktiBE.entities.SaleEntity;
 import com.mahashakti.mahashaktiBE.entities.VendorEntity;
 import com.mahashakti.mahashaktiBE.exception.MismatchException;
 import com.mahashakti.mahashaktiBE.exception.ResourceNotFoundException;
+import com.mahashakti.mahashaktiBE.repository.EggSaleRepository;
 import com.mahashakti.mahashaktiBE.repository.PaymentsRepository;
-import com.mahashakti.mahashaktiBE.repository.SaleRepository;
 import com.mahashakti.mahashaktiBe.model.LatestPayments;
 import com.mahashakti.mahashaktiBe.model.Payment;
 import jakarta.transaction.Transactional;
@@ -33,7 +33,7 @@ public class PaymentsService {
 
     private final PaymentsRepository paymentsRepository;
     private final DataService dataService;
-    private final SaleRepository saleRepository;
+    private final EggSaleRepository eggSaleRepository;
 
     public List<PaymentsEntity> getAllPayments(Date startDate, Date endDate) {
         return paymentsRepository.findByPaymentDateBetweenOrderByPaymentDateDesc(startDate, endDate);
@@ -59,10 +59,10 @@ public class PaymentsService {
         return paymentsEntityOptional.get();
     }
 
-    public PaymentsEntity getPaymentBySaleId(UUID saleId) {
-        Optional<PaymentsEntity> paymentsEntityOptional = paymentsRepository.findBySaleId(saleId);
+    public PaymentsEntity getPaymentByEggSaleId(UUID eggSaleId) {
+        Optional<PaymentsEntity> paymentsEntityOptional = paymentsRepository.findByEggSaleId(eggSaleId);
         if(paymentsEntityOptional.isEmpty())
-            throw new ResourceNotFoundException(String.format("Payments Resource Not Found: %s", saleId.toString()));
+            throw new ResourceNotFoundException(String.format("Payments Resource Not Found: %s", eggSaleId.toString()));
 
         return paymentsEntityOptional.get();
     }
@@ -120,14 +120,14 @@ public class PaymentsService {
     @Transactional
     public List<PaymentsEntity> populatePayments() {
 
-        List<PaymentsEntity> paymentsEntityList  = saleRepository.findByPaidAmountGreaterThan(BigDecimal.ZERO).stream().map(saleEntity -> {
+        List<PaymentsEntity> paymentsEntityList  = eggSaleRepository.findByPaidAmountGreaterThan(BigDecimal.ZERO).stream().map(eggSaleEntity -> {
             PaymentsEntity paymentsEntity = new PaymentsEntity();
-            paymentsEntity.setSale(saleEntity);
-            paymentsEntity.setVendor(saleEntity.getVendor());
-            paymentsEntity.setAmount(saleEntity.getPaidAmount());
+            paymentsEntity.setEggSale(eggSaleEntity);
+            paymentsEntity.setVendor(eggSaleEntity.getVendor());
+            paymentsEntity.setAmount(eggSaleEntity.getPaidAmount());
             paymentsEntity.setRemarks("Populating Payments");
             paymentsEntity.setCreatedBy("Mahashakti");
-            paymentsEntity.setPaymentDate(saleEntity.getSaleDate());
+            paymentsEntity.setPaymentDate(eggSaleEntity.getSaleDate());
             return paymentsEntity;
         }).toList();
 
@@ -142,21 +142,21 @@ public class PaymentsService {
 
         if (adjustAmount.compareTo(BigDecimal.ZERO) == 0) return;
 
-        List<SaleEntity> sales;
+        List<EggSaleEntity> eggSales;
 
         if (adjustAmount.compareTo(BigDecimal.ZERO) > 0) {
             // Positive amount: Settle sales in ascending order of creation (oldest first)
-            sales = saleRepository.findByVendorIdAndPaidOrderByCreatedAtAsc(vendorId, Boolean.FALSE);
+            eggSales = eggSaleRepository.findByVendorIdAndPaidOrderByCreatedAtAsc(vendorId, Boolean.FALSE);
         } else {
             // Negative amount: Unsettle sales in descending order of creation (newest first)
-            sales = saleRepository.findByVendorIdAndPaidAmountGreaterThanOrderByCreatedAtDesc(vendorId, BigDecimal.ZERO);
+            eggSales = eggSaleRepository.findByVendorIdAndPaidAmountGreaterThanOrderByCreatedAtDesc(vendorId, BigDecimal.ZERO);
         }
 
         BigDecimal remainingAdjustAmount = adjustAmount.abs();
 
-        List<SaleEntity> updatedSales = new ArrayList<>();
+        List<EggSaleEntity> updatedSales = new ArrayList<>();
 
-        for (SaleEntity sale : sales) {
+        for (EggSaleEntity sale : eggSales) {
             BigDecimal paidAmount = sale.getPaidAmount();
             BigDecimal saleAmount = sale.getAmount();
 
@@ -193,7 +193,7 @@ public class PaymentsService {
         }
 
         if (remainingAdjustAmount.compareTo(BigDecimal.ZERO) == 0) {
-            saleRepository.saveAll(updatedSales);
+            eggSaleRepository.saveAll(updatedSales);
             return;
         }
 

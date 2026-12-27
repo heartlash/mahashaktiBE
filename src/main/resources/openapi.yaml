@@ -824,11 +824,11 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Production'
-  /sale:
+  /egg-sale:
     get:
-      summary: Sale
+      summary: Egg Sale
       tags:
-        - Sale
+        - EggSale
       responses:
         '200':
           description: OK
@@ -836,7 +836,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MahashaktiResponse'
-      operationId: get-sale
+      operationId: get-egg-sales
       x-stoplight:
         id: bvn1jbjtm20qq
       parameters:
@@ -865,9 +865,9 @@ paths:
           in: query
           name: eggTypeId
     post:
-      summary: Sale
+      summary: Egg Sale
       tags:
-        - Sale
+        - EggSale
       responses:
         '201':
           description: Created
@@ -875,7 +875,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MahashaktiResponse'
-      operationId: post-sale
+      operationId: post-egg-sale
       x-stoplight:
         id: 293nz7ya0fua3
       requestBody:
@@ -883,13 +883,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Sale'
+              $ref: '#/components/schemas/EggSale'
     parameters: []
-  /sale/latest:
+  /egg-sale/latest:
     get:
-      summary: Sale
+      summary: Egg Sale
       tags:
-        - Sale
+        - EggSale
       responses:
         '200':
           description: OK
@@ -897,16 +897,16 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MahashaktiResponse'
-      operationId: get-sale-latest
+      operationId: get-egg-sale-latest
       parameters: []
       x-stoplight:
         id: 4e71u1sidqcmf
     parameters: []
-  /sale/credits:
+  /egg-sale/credits:
     get:
       summary: Credits
       tags:
-        - Sale
+        - EggSale
       responses:
         '200':
           description: OK
@@ -914,23 +914,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MahashaktiResponse'
-      operationId: get-credits
+      operationId: get-egg-sale-credits
       parameters: []
       x-stoplight:
         id: rut66ijl0aku7
     parameters: []
-  '/sale/{saleId}':
+  '/egg-sale/{eggSaleId}':
     parameters:
       - schema:
           type: string
           format: uuid
-        name: saleId
+        name: eggSaleId
         in: path
         required: true
     get:
-      summary: Sale by Id
+      summary: Egg Sale by Id
       tags:
-        - Sale
+        - EggSale
       responses:
         '200':
           description: OK
@@ -938,13 +938,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MahashaktiResponse'
-      operationId: get-sale-saleId
+      operationId: get-egg-sale-by-id
       x-stoplight:
         id: eblocm6m0nxtf
     put:
-      summary: Sale
+      summary: Egg Sale
       tags:
-        - Sale
+        - EggSale
       responses:
         '202':
           description: Accepted
@@ -952,7 +952,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MahashaktiResponse'
-      operationId: put-sale-saleId
+      operationId: put-egg-sale
       x-stoplight:
         id: 5woy0bhioh6wd
       requestBody:
@@ -960,11 +960,11 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Sale'
+              $ref: '#/components/schemas/EggSale'
     delete:
-      summary: Sale
+      summary: Egg Sale
       tags:
-        - Sale
+        - EggSale
       responses:
         '200':
           description: OK
@@ -972,9 +972,220 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MahashaktiResponse'
-      operationId: delete-sale-saleId
+      operationId: delete-egg-sale
       x-stoplight:
         id: u1fey9guoeowt
+  /additional-revenue:
+    get:
+      summary: Additional Revenues
+      tags:
+        - AdditionalRevenue
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: get-additional-revenues
+      parameters:
+        - schema:
+            type: string
+            format: date
+          in: query
+          name: startDate
+          required: true
+        - schema:
+            type: string
+            format: date
+          in: query
+          name: endDate
+          required: true
+        - schema:
+            type: integer
+          in: query
+          name: vendorId
+        - schema:
+            type: integer
+          in: query
+          name: additionalRevenueTypeId
+    post:
+      summary: Additional Revenue
+      tags:
+        - AdditionalRevenue
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: post-additional-revenue
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdditionalRevenue'
+  /additional-revenue/latest:
+    get:
+      summary: Additional Revenue Latest
+      tags:
+        - AdditionalRevenue
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: get-additional-revenue-latest
+      parameters: []
+      x-stoplight:
+        id: 4e71u1sidqcmf
+    parameters: []
+  '/additional-revenue/{additionalRevenueId}':
+    parameters:
+      - schema:
+          type: string
+          format: uuid
+        name: additionalRevenueId
+        in: path
+        required: true
+    get:
+      summary: Additional Revenue by Id
+      tags:
+        - AdditionalRevenue
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: get-additional-revenue-by-id
+    put:
+      summary: Additional Revenue
+      tags:
+        - AdditionalRevenue
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: put-additional-revenue
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdditionalRevenue'
+    delete:
+      summary: Additional Revenue
+      tags:
+        - AdditionalRevenue
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: delete-additional-revenue
+  /partners-payout:
+    get:
+      summary: Partners Payouts
+      tags:
+        - PartnersPayout
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: get-partners-payouts
+      parameters:
+        - schema:
+            type: string
+            format: date
+          in: query
+          name: startDate
+        - schema:
+            type: string
+            format: date
+          in: query
+          name: endDate
+        - schema:
+            type: integer
+          in: query
+          name: partnerId
+    post:
+      summary: Partners Payout
+      tags:
+        - PartnersPayout
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: post-partners-payout
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnersPayout'
+  '/partners-payout/{partnersPayoutId}':
+    parameters:
+      - schema:
+          type: string
+          format: uuid
+        name: partnersPayoutId
+        in: path
+        required: true
+    get:
+      summary: Partners Payout by Id
+      tags:
+        - PartnersPayout
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: get-partners-payout-by-id
+    put:
+      summary: Partners Payout
+      tags:
+        - PartnersPayout
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: put-partners-payout
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnersPayout'
+    delete:
+      summary: Partners Payout
+      tags:
+        - PartnersPayout
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: delete-partners-payout
   /analytics/material-stock:
     get:
       summary: Material stock
@@ -1859,6 +2070,226 @@ paths:
               $ref: '#/components/schemas/EggType'
       x-stoplight:
         id: bvn10swb4bghr
+  /admin/additional-revenue-type:
+    post:
+      summary: Add Additional Revenue Type
+      tags:
+        - Admin
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: post-additional-revenue-type
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdditionalRevenueType'
+    parameters: []
+  '/admin/additional-revenue-type/{additionalRevenueTypeId}':
+    parameters:
+      - schema:
+          type: integer
+        name: additionalRevenueTypeId
+        in: path
+        required: true
+    delete:
+      summary: Additional Revenue Type
+      tags:
+        - Admin
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: delete-additional-revenue-type
+    put:
+      summary: Additional Revenue Type
+      tags:
+        - Admin
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: put-additional-revenue-type
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdditionalRevenueType'
+  /admin/egg-stock-change-category:
+    post:
+      summary: Add Egg Stock Change Category
+      tags:
+        - Admin
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: post-admin-add-egg-stock-change-category
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EggStockChangeCategory'
+    parameters: []
+  '/admin/egg-stock-change-category/{eggStockChangeCategoryId}':
+    parameters:
+      - schema:
+          type: integer
+        name: eggStockChangeCategoryId
+        in: path
+        required: true
+    delete:
+      summary: Egg Stock Change Category
+      tags:
+        - Admin
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: delete-admin-egg-stock-change-category-eggStockChangeCategoryId
+    put:
+      summary: Egg Stock Change Category
+      tags:
+        - Admin
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: put-admin-egg-stock-change-category-eggStockChangeCategoryId
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EggStockChangeCategory'
+  /admin/payment-mode:
+    post:
+      summary: Add Payment Mode
+      tags:
+        - Admin
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: post-admin-add-payment-mode
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentMode'
+    parameters: []
+  '/admin/payment-mode/{paymentModeId}':
+    parameters:
+      - schema:
+          type: integer
+        name: paymentModeId
+        in: path
+        required: true
+    delete:
+      summary: Payment Mode
+      tags:
+        - Admin
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: delete-admin-payment-mode-paymentModeId
+    put:
+      summary: Payment Mode
+      tags:
+        - Admin
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: put-admin-payment-mode-paymentModeId
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentMode'
+  /admin/partner:
+    post:
+      summary: Add Partner
+      tags:
+        - Admin
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: post-admin-add-partner
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Partner'
+    parameters: []
+  '/admin/partner/{partnerId}':
+    parameters:
+      - schema:
+          type: integer
+        name: partnerId
+        in: path
+        required: true
+    delete:
+      summary: Partner
+      tags:
+        - Admin
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: delete-admin-partner-partnerId
+    put:
+      summary: Partner
+      tags:
+        - Admin
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: put-admin-partner-partnerId
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Partner'
   /admin/shed:
     post:
       summary: add shed
@@ -2138,6 +2569,138 @@ paths:
       - schema:
           type: integer
         name: eggTypeId
+        in: path
+        required: true
+  /data/additional-revenue-types:
+    get:
+      summary: Additional Revenue Types
+      tags:
+        - Data
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: get-additional-revenue-types
+    parameters: []
+  '/data/additional-revenue-types/{additionalRevenueTypeId}':
+    get:
+      summary: Additional Revenue Type By Id
+      tags:
+        - Data
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: get-additional-revenue-type-by-id
+    parameters:
+      - schema:
+          type: integer
+        name: additionalRevenueTypeId
+        in: path
+        required: true
+  /data/egg-stock-change-categories:
+    get:
+      summary: Egg Stock Change Categories
+      tags:
+        - Data
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: get-data-egg-stock-change-categories
+    parameters: []
+  '/data/egg-stock-change-categories/{eggStockChangeCategoryId}':
+    get:
+      summary: Egg Stock Change Category By Id
+      tags:
+        - Data
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: get-data-egg-stock-change-categories-eggStockChangeCategoryId
+    parameters:
+      - schema:
+          type: integer
+        name: eggStockChangeCategoryId
+        in: path
+        required: true
+  /data/payment-modes:
+    get:
+      summary: Payment Modes
+      tags:
+        - Data
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: get-data-payment-modes
+    parameters: []
+  '/data/payment-modes/{paymentModeId}':
+    get:
+      summary: Payment Mode By Id
+      tags:
+        - Data
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: get-data-payment-modes-paymentModeId
+    parameters:
+      - schema:
+          type: integer
+        name: paymentModeId
+        in: path
+        required: true
+  /data/partners:
+    get:
+      summary: Partners
+      tags:
+        - Data
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: get-data-partners
+    parameters: []
+  '/data/partners/{partnerId}':
+    get:
+      summary: Partner By Id
+      tags:
+        - Data
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: get-data-partners-partnerId
+    parameters:
+      - schema:
+          type: integer
+        name: partnerId
         in: path
         required: true
   /data/sheds:
@@ -2529,8 +3092,49 @@ components:
           x-stoplight:
             id: hjziv0xjj4eet
           format: date-time
-    Sale:
-      title: Sale
+    AdditionalRevenueType:
+      title: AdditionalRevenueType
+      x-stoplight:
+        id: q4w8u5z1sale
+      type: object
+      required:
+        - name
+        - unitId
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          minLength: 1
+          description: Display name for the additional revenue type (e.g. Old Chicks, Packaging Bags)
+        unitId:
+          type: integer
+          minLength: 1
+          description: Unit of measurement for the additional revenue type (e.g. piece, bag, kg)
+    EggStockChangeCategory:
+      title: EggStockChangeCategory
+      type: object
+      required:
+        - name
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          minLength: 1
+    PaymentMode:
+      title: PaymentMode
+      type: object
+      required:
+        - name
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          minLength: 1
+    EggSale:
+      title: EggSale
       x-stoplight:
         id: hpbxoc7m3pvee
       type: object
@@ -2607,6 +3211,48 @@ components:
           x-stoplight:
             id: 0ljyhovun8syl
           format: date-time
+    AdditionalRevenue:
+      title: AdditionalRevenue
+      type: object
+      required:
+        - additionalRevenueTypeId
+        - quantity
+        - amount
+        - rate
+        - vendorId
+        - saleDate
+      properties:
+        id:
+          type: string
+          format: uuid
+        additionalRevenueTypeId:
+          type: integer
+          description: ID of the additional revenue type (e.g. Old Chicks, Packaging Bags)
+        quantity:
+          type: integer
+          minimum: 1
+        amount:
+          type: number
+          minimum: 1
+        rate:
+          type: number
+          minimum: 1
+        vendorId:
+          type: integer
+        saleDate:
+          type: string
+          format: date
+        createdBy:
+          type: string
+          minLength: 1
+        updatedBy:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
     Payment:
       title: Payment
       x-stoplight:
@@ -2621,7 +3267,7 @@ components:
         id:
           type: string
           format: uuid
-        saleId:
+        eggSaleId:
           type: string
           x-stoplight:
             id: bgqw703giuv6r
@@ -2817,8 +3463,8 @@ components:
               x-stoplight:
                 id: bb0zoa5at2g9j
               type: string
-    SaleCredit:
-      title: SaleCredit
+    EggSaleCredit:
+      title: EggSaleCredit
       x-stoplight:
         id: c9w1pws35l1d0
       type: object
@@ -3063,10 +3709,18 @@ components:
           type: number
           x-stoplight:
             id: 32ygcaut69rxf
-        saleAmount:
+        eggSaleAmount:
           type: number
           x-stoplight:
             id: rri6izbjaxfrk
+        additionalRevenue:
+          type: number
+          x-stoplight:
+            id: rri6izbjaxfrk
+        totalSaleAmount:
+          type: number
+          x-stoplight:
+            id: rri6iaaaaxfrk
         credits:
           type: number
           x-stoplight:
@@ -3238,6 +3892,7 @@ components:
         - count
         - added
         - remarks
+        - changeCategoryId
         - date
         - createdBy
       properties:
@@ -3256,6 +3911,8 @@ components:
         remarks:
           type: string
           minLength: 1
+        changeCategoryId:
+          type: integer
         date:
           type: string
           format: date
@@ -3335,7 +3992,7 @@ components:
               - $ref: '#/components/schemas/Production'
                 x-stoplight:
                   id: vkiebredlt2ny
-              - $ref: '#/components/schemas/Sale'
+              - $ref: '#/components/schemas/EggSale'
                 x-stoplight:
                   id: liycxcp6m5uis
               - $ref: '#/components/schemas/MaterialConsumption'
@@ -3467,6 +4124,59 @@ components:
           type: string
           x-stoplight:
             id: 0kpb696h1kukc
+    Partner:
+      title: Partner
+      type: object
+      required:
+        - name
+        - phoneNumber
+        - address
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          minLength: 1
+        phoneNumber:
+          type: string
+          minLength: 1
+        address:
+          type: string
+          minLength: 1
+    PartnersPayout:
+      title: PartnersPayout
+      type: object
+      required:
+        - partnerId
+        - amount
+        - payoutDate
+      properties:
+        id:
+          type: string
+          format: uuid
+        partnerId:
+          type: integer
+        amount:
+          type: number
+          minimum: 1
+        paymentModeId:
+          type: integer
+        remarks:
+          type: string
+        payoutDate:
+          type: string
+          format: date
+        createdBy:
+          type: string
+          minLength: 1
+        updatedBy:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
     Unit:
       title: Unit
       x-stoplight:

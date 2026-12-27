@@ -8,7 +8,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.JoinColumn;
-
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
@@ -20,34 +19,25 @@ import java.util.UUID;
 
 @Data
 @Entity
-@Table(name = "sale")
-public class SaleEntity {
+@Table(name = "additional_revenue")
+public class AdditionalRevenueEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID id;
 
     @ManyToOne
-    @JoinColumn(name = "egg_type_id", referencedColumnName = "id")
-    private EggTypeEntity eggType;
+    @JoinColumn(name = "additional_revenue_type_id", referencedColumnName = "id", nullable = false)
+    private AdditionalRevenueTypeEntity additionalRevenueType;
 
-    @Column(name = "sold_count", nullable = false)
-    private Integer soldCount;
+    @Column(name = "quantity", nullable = false)
+    private Integer quantity;
 
     @Column(name = "rate", nullable = false)
     private BigDecimal rate;
 
     @Column(name = "amount", nullable = false)
     private BigDecimal amount;
-
-    @Column(name = "paidAmount", nullable = false)
-    private BigDecimal paidAmount;
-
-    @Column(name = "payment_remarks")
-    private String paymentRemarks;
-
-    @Column(name = "paid", nullable = false)
-    private Boolean paid;
 
     @ManyToOne
     @JoinColumn(name = "vendor_id", referencedColumnName = "id")

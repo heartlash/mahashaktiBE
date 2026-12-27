@@ -40,12 +40,15 @@ public class WebSecurityConfiguration {
                 .authorizeHttpRequests(registry -> {
                     registry.requestMatchers("/users/**", "/error").permitAll();
                     registry.requestMatchers("/admin/**").hasRole("ADMIN");
-                    registry.requestMatchers("/sale/**").hasAnyRole("ADMIN", "OWNER", "SUPERVISOR");
+                    registry.requestMatchers("/egg-sale/**").hasAnyRole("ADMIN", "OWNER", "SUPERVISOR");
+                    registry.requestMatchers("/additional-revenue/**").hasAnyRole("ADMIN", "OWNER", "SUPERVISOR");
+                    registry.requestMatchers("/partners-payout/**").hasAnyRole("ADMIN", "OWNER", "SUPERVISOR");
                     registry.requestMatchers(HttpMethod.POST,"/production/**").hasAnyRole("ADMIN", "OWNER", "SUPERVISOR");
                     registry.requestMatchers(HttpMethod.PUT,"/production/**").hasAnyRole("ADMIN", "OWNER", "SUPERVISOR");
                     registry.requestMatchers(HttpMethod.DELETE,"/production/**").hasAnyRole("ADMIN", "OWNER", "SUPERVISOR");
                     registry.requestMatchers(HttpMethod.GET,"/production/**").hasAnyRole("ADMIN", "OWNER", "SUPERVISOR", "DOCTOR");
                     registry.requestMatchers("/data/vendors").hasAnyRole("ADMIN", "OWNER", "SUPERVISOR");
+                    registry.requestMatchers("/data/partners", "/data/partners/**").hasAnyRole("ADMIN", "OWNER", "SUPERVISOR");
                     registry.requestMatchers(HttpMethod.POST,"/flock/**").hasAnyRole("ADMIN", "OWNER", "SUPERVISOR");
                     registry.requestMatchers(HttpMethod.PUT,"/flock/**").hasAnyRole("ADMIN", "OWNER", "SUPERVISOR");
                     registry.requestMatchers(HttpMethod.DELETE,"/flock/**").hasAnyRole("ADMIN", "OWNER", "SUPERVISOR");

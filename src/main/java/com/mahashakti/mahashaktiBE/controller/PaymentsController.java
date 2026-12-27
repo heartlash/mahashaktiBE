@@ -7,13 +7,11 @@ import com.mahashakti.mahashaktiBe.api.PaymentsApi;
 import com.mahashakti.mahashaktiBe.model.LatestPayments;
 import com.mahashakti.mahashaktiBe.model.MahashaktiResponse;
 import com.mahashakti.mahashaktiBe.model.Payment;
-import com.mahashakti.mahashaktiBe.model.SaleCredit;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;

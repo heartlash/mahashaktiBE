@@ -7,6 +7,10 @@ import com.mahashakti.mahashaktiBE.entities.VendorEntity;
 import com.mahashakti.mahashaktiBE.entities.MaterialStockEntity;
 import com.mahashakti.mahashaktiBE.entities.ShedEntity;
 import com.mahashakti.mahashaktiBE.entities.EggTypeEntity;
+import com.mahashakti.mahashaktiBE.entities.AdditionalRevenueTypeEntity;
+import com.mahashakti.mahashaktiBE.entities.PartnerEntity;
+import com.mahashakti.mahashaktiBE.entities.EggStockChangeCategoryEntity;
+import com.mahashakti.mahashaktiBE.entities.PaymentModeEntity;
 import com.mahashakti.mahashaktiBE.exception.MismatchException;
 import com.mahashakti.mahashaktiBE.exception.ResourceNotFoundException;
 import com.mahashakti.mahashaktiBE.repository.MaterialRepository;
@@ -16,6 +20,10 @@ import com.mahashakti.mahashaktiBE.repository.VendorRepository;
 import com.mahashakti.mahashaktiBE.repository.MaterialStockRepository;
 import com.mahashakti.mahashaktiBE.repository.ShedsRepository;
 import com.mahashakti.mahashaktiBE.repository.EggTypeRepository;
+import com.mahashakti.mahashaktiBE.repository.AdditionalRevenueTypeRepository;
+import com.mahashakti.mahashaktiBE.repository.PartnerRepository;
+import com.mahashakti.mahashaktiBE.repository.EggStockChangeCategoryRepository;
+import com.mahashakti.mahashaktiBE.repository.PaymentModeRepository;
 import com.mahashakti.mahashaktiBe.model.Vendor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.BeanUtils;
@@ -35,6 +43,10 @@ public class DataService {
     private final MaterialStockRepository materialStockRepository;
     private final ShedsRepository shedsRepository;
     private final EggTypeRepository eggTypeRepository;
+    private final AdditionalRevenueTypeRepository additionalRevenueTypeRepository;
+    private final PartnerRepository partnerRepository;
+    private final EggStockChangeCategoryRepository eggStockChangeCategoryRepository;
+    private final PaymentModeRepository paymentModeRepository;
 
 
     public List<MaterialEntity> getMaterials() {
@@ -144,6 +156,53 @@ public class DataService {
         if(optionalEggTypeEntity.isEmpty())
             throw new ResourceNotFoundException("Egg Type Resource Not Found");
         return optionalEggTypeEntity.get();
+    }
+
+    public List<AdditionalRevenueTypeEntity> getAdditionalRevenueTypes() {
+        return additionalRevenueTypeRepository.findAll();
+    }
+
+    public AdditionalRevenueTypeEntity getAdditionalRevenueTypeById(Integer additionalRevenueTypeId) {
+        Optional<AdditionalRevenueTypeEntity> optionalAdditionalRevenueTypeEntity = additionalRevenueTypeRepository.findById(additionalRevenueTypeId);
+        if(optionalAdditionalRevenueTypeEntity.isEmpty())
+            throw new ResourceNotFoundException(String.format("Additional Revenue Type Resource Not Found: %d", additionalRevenueTypeId));
+        return optionalAdditionalRevenueTypeEntity.get();
+    }
+
+    public List<PartnerEntity> getPartners() {
+        return partnerRepository.findAll();
+    }
+
+    public PartnerEntity getPartnerById(Integer partnerId) {
+        Optional<PartnerEntity> partnerEntityOptional = partnerRepository.findById(partnerId);
+        if (partnerEntityOptional.isEmpty())
+            throw new ResourceNotFoundException(String.format("Partner Resource Not Found: %d", partnerId));
+        return partnerEntityOptional.get();
+    }
+
+    public List<EggStockChangeCategoryEntity> getEggStockChangeCategories() {
+        return eggStockChangeCategoryRepository.findAll();
+    }
+
+    public EggStockChangeCategoryEntity getEggStockChangeCategoryById(Integer eggStockChangeCategoryId) {
+        Optional<EggStockChangeCategoryEntity> eggStockChangeCategoryEntityOptional
+                = eggStockChangeCategoryRepository.findById(eggStockChangeCategoryId);
+        if (eggStockChangeCategoryEntityOptional.isEmpty())
+            throw new ResourceNotFoundException(
+                    String.format("Egg Stock Change Category Resource Not Found: %d", eggStockChangeCategoryId));
+        return eggStockChangeCategoryEntityOptional.get();
+    }
+
+    public List<PaymentModeEntity> getPaymentModes() {
+        return paymentModeRepository.findAll();
+    }
+
+    public PaymentModeEntity getPaymentModeById(Integer paymentModeId) {
+        Optional<PaymentModeEntity> paymentModeEntityOptional = paymentModeRepository.findById(paymentModeId);
+        if (paymentModeEntityOptional.isEmpty())
+            throw new ResourceNotFoundException(
+                    String.format("Payment Mode Resource Not Found: %d", paymentModeId));
+        return paymentModeEntityOptional.get();
     }
 
 }

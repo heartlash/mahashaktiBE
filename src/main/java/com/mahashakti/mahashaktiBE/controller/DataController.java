@@ -6,6 +6,10 @@ import com.mahashakti.mahashaktiBE.entities.UnitEntity;
 import com.mahashakti.mahashaktiBE.entities.VendorEntity;
 import com.mahashakti.mahashaktiBE.entities.ShedEntity;
 import com.mahashakti.mahashaktiBE.entities.EggTypeEntity;
+import com.mahashakti.mahashaktiBE.entities.AdditionalRevenueTypeEntity;
+import com.mahashakti.mahashaktiBE.entities.PartnerEntity;
+import com.mahashakti.mahashaktiBE.entities.EggStockChangeCategoryEntity;
+import com.mahashakti.mahashaktiBE.entities.PaymentModeEntity;
 import com.mahashakti.mahashaktiBE.service.DataService;
 import com.mahashakti.mahashaktiBE.utils.Helper;
 import com.mahashakti.mahashaktiBe.api.DataApi;
@@ -173,5 +177,88 @@ public class DataController implements DataApi {
 
         return new ResponseEntity<>(mahashaktiResponse, HttpStatus.OK);
     }
-    
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> getAdditionalRevenueTypes() {
+        List<AdditionalRevenueTypeEntity> additionalRevenueTypeEntityList = dataService.getAdditionalRevenueTypes();
+
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE200", "Additional Revenue Types Fetched", "SUCCESS", additionalRevenueTypeEntityList);
+
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> getAdditionalRevenueTypeById(Integer additionalRevenueTypeId) {
+        AdditionalRevenueTypeEntity additionalRevenueTypeEntity = dataService.getAdditionalRevenueTypeById(additionalRevenueTypeId);
+
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE200", "Additional Revenue Type Fetched", "SUCCESS", additionalRevenueTypeEntity);
+
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> getDataPartners() {
+        List<PartnerEntity> partnerEntityList = dataService.getPartners();
+
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE200", "Partners Fetched", "SUCCESS", partnerEntityList);
+
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> getDataPartnersPartnerId(Integer partnerId) {
+        PartnerEntity partnerEntity = dataService.getPartnerById(partnerId);
+
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE200", "Partner Fetched", "SUCCESS", partnerEntity);
+
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> getDataEggStockChangeCategories() {
+        List<EggStockChangeCategoryEntity> eggStockChangeCategoryEntityList
+                = dataService.getEggStockChangeCategories();
+
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE200", "Egg Stock Change Categories Fetched", "SUCCESS", eggStockChangeCategoryEntityList);
+
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> getDataEggStockChangeCategoriesEggStockChangeCategoryId(
+            Integer eggStockChangeCategoryId) {
+        EggStockChangeCategoryEntity eggStockChangeCategoryEntity
+                = dataService.getEggStockChangeCategoryById(eggStockChangeCategoryId);
+
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE200", "Egg Stock Change Category Fetched", "SUCCESS", eggStockChangeCategoryEntity);
+
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> getDataPaymentModes() {
+        List<PaymentModeEntity> paymentModeEntityList = dataService.getPaymentModes();
+
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE200", "Payment Modes Fetched", "SUCCESS", paymentModeEntityList);
+
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> getDataPaymentModesPaymentModeId(Integer paymentModeId) {
+        PaymentModeEntity paymentModeEntity = dataService.getPaymentModeById(paymentModeId);
+
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE200", "Payment Mode Fetched", "SUCCESS", paymentModeEntity);
+
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.OK);
+    }
+
 }

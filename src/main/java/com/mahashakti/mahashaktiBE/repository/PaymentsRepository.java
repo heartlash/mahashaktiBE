@@ -16,6 +16,6 @@ public interface PaymentsRepository extends JpaRepository<PaymentsEntity, UUID> 
     List<PaymentsEntity> findByPaymentDateBetweenOrderByPaymentDateDesc(Date startDate, Date endDate);
     List<PaymentsEntity> findByPaymentDateBetweenAndVendorIdOrderByPaymentDateDesc(Date startDate, Date endDate, Integer vendorId);
     Optional<PaymentsEntity> findTopByVendorIdOrderByPaymentDateDesc(Integer vendorId);
-    void deleteBySaleId(UUID saleId);
-    Optional<PaymentsEntity> findBySaleId(UUID saleId);
+    void deleteByEggSaleId(UUID eggSaleId);
+    Optional<PaymentsEntity> findByEggSaleId(UUID eggSaleId);
 }

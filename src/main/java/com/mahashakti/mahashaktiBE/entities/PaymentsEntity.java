@@ -30,8 +30,8 @@ public class PaymentsEntity {
     private UUID id;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "sale_id", referencedColumnName = "id")
-    private SaleEntity sale;
+    @JoinColumn(name = "egg_sale_id", referencedColumnName = "id")
+    private EggSaleEntity eggSale;
 
     @Column(name = "amount", nullable = false)
     private BigDecimal amount;

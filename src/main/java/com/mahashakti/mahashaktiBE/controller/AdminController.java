@@ -6,6 +6,10 @@ import com.mahashakti.mahashaktiBE.entities.UnitEntity;
 import com.mahashakti.mahashaktiBE.entities.VendorEntity;
 import com.mahashakti.mahashaktiBE.entities.ShedEntity;
 import com.mahashakti.mahashaktiBE.entities.EggTypeEntity;
+import com.mahashakti.mahashaktiBE.entities.AdditionalRevenueTypeEntity;
+import com.mahashakti.mahashaktiBE.entities.PartnerEntity;
+import com.mahashakti.mahashaktiBE.entities.EggStockChangeCategoryEntity;
+import com.mahashakti.mahashaktiBE.entities.PaymentModeEntity;
 import com.mahashakti.mahashaktiBE.service.AdminService;
 import com.mahashakti.mahashaktiBE.utils.Helper;
 import com.mahashakti.mahashaktiBe.api.AdminApi;
@@ -16,6 +20,10 @@ import com.mahashakti.mahashaktiBe.model.OperationalExpenseItem;
 import com.mahashakti.mahashaktiBe.model.MahashaktiResponse;
 import com.mahashakti.mahashaktiBe.model.Shed;
 import com.mahashakti.mahashaktiBe.model.EggType;
+import com.mahashakti.mahashaktiBe.model.AdditionalRevenueType;
+import com.mahashakti.mahashaktiBe.model.Partner;
+import com.mahashakti.mahashaktiBe.model.EggStockChangeCategory;
+import com.mahashakti.mahashaktiBe.model.PaymentMode;
 
 
 import lombok.RequiredArgsConstructor;
@@ -149,5 +157,107 @@ public class AdminController implements AdminApi {
     @Override
     public ResponseEntity<MahashaktiResponse> deleteEggType(Integer eggTypeId) {
         return AdminApi.super.deleteEggType(eggTypeId);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> postAdditionalRevenueType(AdditionalRevenueType additionalRevenueType) {
+        AdditionalRevenueTypeEntity additionalRevenueTypeEntity = adminService.addAdditionalRevenueType(additionalRevenueType);
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE201", "Additional Revenue Type ADDED", "SUCCESS", additionalRevenueTypeEntity);
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.CREATED);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> putAdditionalRevenueType(Integer additionalRevenueTypeId, AdditionalRevenueType additionalRevenueType) {
+        AdditionalRevenueTypeEntity additionalRevenueTypeEntity = adminService.updateAdditionalRevenueType(additionalRevenueTypeId, additionalRevenueType);
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE202", "Additional Revenue Type UPDATED", "SUCCESS", additionalRevenueTypeEntity);
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.ACCEPTED);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> deleteAdditionalRevenueType(Integer additionalRevenueTypeId) {
+        adminService.deleteAdditionalRevenueType(additionalRevenueTypeId);
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE200", "Additional Revenue Type DELETED", "SUCCESS", null);
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> postAdminAddPartner(Partner partner) {
+        PartnerEntity partnerEntity = adminService.addPartner(partner);
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE201", "Partner ADDED", "SUCCESS", partnerEntity);
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.CREATED);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> putAdminPartnerPartnerId(Integer partnerId, Partner partner) {
+        PartnerEntity partnerEntity = adminService.updatePartner(partnerId, partner);
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE202", "Partner UPDATED", "SUCCESS", partnerEntity);
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.ACCEPTED);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> deleteAdminPartnerPartnerId(Integer partnerId) {
+        adminService.deletePartner(partnerId);
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE200", "Partner DELETED", "SUCCESS", null);
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> postAdminAddEggStockChangeCategory(
+            EggStockChangeCategory eggStockChangeCategory) {
+        EggStockChangeCategoryEntity eggStockChangeCategoryEntity
+                = adminService.addEggStockChangeCategory(eggStockChangeCategory);
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE201", "Egg Stock Change Category ADDED", "SUCCESS", eggStockChangeCategoryEntity);
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.CREATED);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> putAdminEggStockChangeCategoryEggStockChangeCategoryId(
+            Integer eggStockChangeCategoryId, EggStockChangeCategory eggStockChangeCategory) {
+        EggStockChangeCategoryEntity eggStockChangeCategoryEntity
+                = adminService.updateEggStockChangeCategory(eggStockChangeCategoryId, eggStockChangeCategory);
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE202", "Egg Stock Change Category UPDATED", "SUCCESS", eggStockChangeCategoryEntity);
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.ACCEPTED);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> deleteAdminEggStockChangeCategoryEggStockChangeCategoryId(
+            Integer eggStockChangeCategoryId) {
+        adminService.deleteEggStockChangeCategory(eggStockChangeCategoryId);
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE200", "Egg Stock Change Category DELETED", "SUCCESS", null);
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> postAdminAddPaymentMode(PaymentMode paymentMode) {
+        PaymentModeEntity paymentModeEntity = adminService.addPaymentMode(paymentMode);
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE201", "Payment Mode ADDED", "SUCCESS", paymentModeEntity);
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.CREATED);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> putAdminPaymentModePaymentModeId(
+            Integer paymentModeId, PaymentMode paymentMode) {
+        PaymentModeEntity paymentModeEntity = adminService.updatePaymentMode(paymentModeId, paymentMode);
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE202", "Payment Mode UPDATED", "SUCCESS", paymentModeEntity);
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.ACCEPTED);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> deleteAdminPaymentModePaymentModeId(Integer paymentModeId) {
+        adminService.deletePaymentMode(paymentModeId);
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE200", "Payment Mode DELETED", "SUCCESS", null);
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.OK);
     }
 }

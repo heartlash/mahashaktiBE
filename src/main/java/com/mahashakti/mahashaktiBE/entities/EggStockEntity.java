@@ -1,7 +1,16 @@
 package com.mahashakti.mahashaktiBE.entities;
 
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Id;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Column;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.FetchType;
+
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
@@ -26,6 +35,10 @@ public class EggStockEntity {
 
     @Column(name = "count", nullable = false)
     private Integer count;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "change_category_id", referencedColumnName = "id", nullable = false)
+    private EggStockChangeCategoryEntity changeCategory;
 
     @Column(name = "remarks", nullable = false)
     private String remarks;

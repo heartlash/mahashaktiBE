@@ -9,6 +9,4 @@ import java.util.UUID;
 
 public interface EggStockRepository extends JpaRepository<EggStockEntity, UUID> {
     List<EggStockEntity> findByEggTypeId(Integer eggTypeId);
-    List<EggStockEntity> findByEggTypeIdAndDateBetweenOrderByDateDesc(Integer eggTypeId, Date startDate, Date endDate);
-
 }

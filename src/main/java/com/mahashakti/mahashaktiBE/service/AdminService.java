@@ -5,6 +5,10 @@ import com.mahashakti.mahashaktiBE.entities.OperationalExpenseItemEntity;
 import com.mahashakti.mahashaktiBE.entities.UnitEntity;
 import com.mahashakti.mahashaktiBE.entities.ShedEntity;
 import com.mahashakti.mahashaktiBE.entities.EggTypeEntity;
+import com.mahashakti.mahashaktiBE.entities.AdditionalRevenueTypeEntity;
+import com.mahashakti.mahashaktiBE.entities.PartnerEntity;
+import com.mahashakti.mahashaktiBE.entities.EggStockChangeCategoryEntity;
+import com.mahashakti.mahashaktiBE.entities.PaymentModeEntity;
 import com.mahashakti.mahashaktiBE.exception.InvalidDataStateException;
 import com.mahashakti.mahashaktiBE.exception.MismatchException;
 import com.mahashakti.mahashaktiBE.exception.ResourceNotFoundException;
@@ -13,11 +17,21 @@ import com.mahashakti.mahashaktiBE.repository.OperationalExpenseItemRepository;
 import com.mahashakti.mahashaktiBE.repository.ShedsRepository;
 import com.mahashakti.mahashaktiBE.repository.UnitRepository;
 import com.mahashakti.mahashaktiBE.repository.EggTypeRepository;
+import com.mahashakti.mahashaktiBE.repository.AdditionalRevenueTypeRepository;
+import com.mahashakti.mahashaktiBE.repository.PartnerRepository;
+import com.mahashakti.mahashaktiBE.repository.PartnersPayoutRepository;
+import com.mahashakti.mahashaktiBE.repository.EggStockChangeCategoryRepository;
+import com.mahashakti.mahashaktiBE.repository.PaymentModeRepository;
+import com.mahashakti.mahashaktiBE.repository.EggStockRepository;
 import com.mahashakti.mahashaktiBe.model.Material;
 import com.mahashakti.mahashaktiBe.model.OperationalExpenseItem;
 import com.mahashakti.mahashaktiBe.model.Unit;
 import com.mahashakti.mahashaktiBe.model.Shed;
 import com.mahashakti.mahashaktiBe.model.EggType;
+import com.mahashakti.mahashaktiBe.model.AdditionalRevenueType;
+import com.mahashakti.mahashaktiBe.model.Partner;
+import com.mahashakti.mahashaktiBe.model.EggStockChangeCategory;
+import com.mahashakti.mahashaktiBe.model.PaymentMode;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
@@ -36,7 +50,12 @@ public class AdminService {
     private final ShedsRepository shedsRepository;
     private final FlockService flockService;
     private final EggTypeRepository eggTypeRepository;
-    private final AnalyticsService analyticsService;
+    private final AdditionalRevenueTypeRepository additionalRevenueTypeRepository;
+    private final PartnerRepository partnerRepository;
+    private final PartnersPayoutRepository partnersPayoutRepository;
+    private final EggStockChangeCategoryRepository eggStockChangeCategoryRepository;
+    private final PaymentModeRepository paymentModeRepository;
+    private final EggStockRepository eggStockRepository;
     private final DataService dataService;
 
 
@@ -214,4 +233,121 @@ public class AdminService {
          */
     }
 
+    public AdditionalRevenueTypeEntity addAdditionalRevenueType(AdditionalRevenueType additionalRevenueType) {
+        AdditionalRevenueTypeEntity additionalRevenueTypeEntity = new AdditionalRevenueTypeEntity();
+        BeanUtils.copyProperties(additionalRevenueType, additionalRevenueTypeEntity);
+
+        Optional<UnitEntity> unitsOptional = unitRepository.findById(additionalRevenueType.getUnitId());
+        if(unitsOptional.isEmpty())
+            throw new ResourceNotFoundException(String.format("Unit Resource Not Found: %d", additionalRevenueType.getUnitId()));
+        additionalRevenueTypeEntity.setUnit(unitsOptional.get());
+
+        return additionalRevenueTypeRepository.save(additionalRevenueTypeEntity);
+    }
+
+    public AdditionalRevenueTypeEntity updateAdditionalRevenueType(Integer additionalRevenueTypeId, AdditionalRevenueType additionalRevenueType) {
+        if (!additionalRevenueTypeId.equals(additionalRevenueType.getId()))
+            throw new MismatchException("Additional Revenue Type ID Mismatch in Put Request");
+
+        AdditionalRevenueTypeEntity additionalRevenueTypeEntityInDb = dataService.getAdditionalRevenueTypeById(additionalRevenueTypeId);
+
+        Optional<AdditionalRevenueTypeEntity> byName = additionalRevenueTypeRepository.findById(additionalRevenueType.getId());
+        if (byName.isPresent() && !byName.get().getId().equals(additionalRevenueTypeId))
+            throw new InvalidDataStateException(
+                    String.format("Additional Revenue Type name already exists: %s", additionalRevenueType.getName()));
+
+        BeanUtils.copyProperties(additionalRevenueType, additionalRevenueTypeEntityInDb);
+        return additionalRevenueTypeRepository.save(additionalRevenueTypeEntityInDb);
+    }
+
+    public void deleteAdditionalRevenueType(Integer additionalRevenueTypeId) {
+        Optional<AdditionalRevenueTypeEntity> additionalRevenueTypeEntityOptional = additionalRevenueTypeRepository.findById(additionalRevenueTypeId);
+
+        if(additionalRevenueTypeEntityOptional.isEmpty())
+            throw new ResourceNotFoundException(
+                    String.format("Additional Revenue Type Resource Not Found: %d", additionalRevenueTypeId));
+
+        additionalRevenueTypeRepository.deleteById(additionalRevenueTypeId);
+
+    }
+
+    public PartnerEntity addPartner(Partner partner) {
+        PartnerEntity partnerEntity = new PartnerEntity();
+        BeanUtils.copyProperties(partner, partnerEntity);
+        return partnerRepository.save(partnerEntity);
+    }
+
+    public PartnerEntity updatePartner(Integer partnerId, Partner partner) {
+        if (!partnerId.equals(partner.getId()))
+            throw new MismatchException("Partner ID Mismatch in Put Request");
+
+        Optional<PartnerEntity> partnerEntityOptional = partnerRepository.findById(partnerId);
+        if (partnerEntityOptional.isEmpty())
+            throw new ResourceNotFoundException(String.format("Partner Resource Not Found: %d", partnerId));
+
+        PartnerEntity partnerEntity = new PartnerEntity();
+        BeanUtils.copyProperties(partner, partnerEntity);
+        return partnerRepository.save(partnerEntity);
+    }
+
+    public void deletePartner(Integer partnerId) {
+        Optional<PartnerEntity> partnerEntityOptional = partnerRepository.findById(partnerId);
+        if (partnerEntityOptional.isEmpty())
+            throw new ResourceNotFoundException(String.format("Partner Resource Not Found: %d", partnerId));
+
+        partnerRepository.deleteById(partnerId);
+    }
+
+    public EggStockChangeCategoryEntity addEggStockChangeCategory(EggStockChangeCategory eggStockChangeCategory) {
+        EggStockChangeCategoryEntity eggStockChangeCategoryEntity = new EggStockChangeCategoryEntity();
+        BeanUtils.copyProperties(eggStockChangeCategory, eggStockChangeCategoryEntity);
+        return eggStockChangeCategoryRepository.save(eggStockChangeCategoryEntity);
+    }
+
+    public EggStockChangeCategoryEntity updateEggStockChangeCategory(Integer eggStockChangeCategoryId,
+                                                                     EggStockChangeCategory eggStockChangeCategory) {
+        if (!eggStockChangeCategoryId.equals(eggStockChangeCategory.getId()))
+            throw new MismatchException("Egg Stock Change Category ID Mismatch in Put Request");
+
+        EggStockChangeCategoryEntity eggStockChangeCategoryEntityInDb
+                = dataService.getEggStockChangeCategoryById(eggStockChangeCategoryId);
+
+        BeanUtils.copyProperties(eggStockChangeCategory, eggStockChangeCategoryEntityInDb);
+        return eggStockChangeCategoryRepository.save(eggStockChangeCategoryEntityInDb);
+    }
+
+    public void deleteEggStockChangeCategory(Integer eggStockChangeCategoryId) {
+        Optional<EggStockChangeCategoryEntity> eggStockChangeCategoryEntityOptional = eggStockChangeCategoryRepository
+                .findById(eggStockChangeCategoryId);
+
+        if (eggStockChangeCategoryEntityOptional.isEmpty())
+            throw new ResourceNotFoundException(String.format("Egg Stock Change Resource Not Found: %d", eggStockChangeCategoryId));
+
+        eggStockChangeCategoryRepository.deleteById(eggStockChangeCategoryId);
+    }
+
+    public PaymentModeEntity addPaymentMode(PaymentMode paymentMode) {
+        PaymentModeEntity paymentModeEntity = new PaymentModeEntity();
+        BeanUtils.copyProperties(paymentMode, paymentModeEntity);
+        return paymentModeRepository.save(paymentModeEntity);
+    }
+
+    public PaymentModeEntity updatePaymentMode(Integer paymentModeId, PaymentMode paymentMode) {
+        if (!paymentModeId.equals(paymentMode.getId()))
+            throw new MismatchException("Payment Mode ID Mismatch in Put Request");
+
+        PaymentModeEntity paymentModeEntityInDb = dataService.getPaymentModeById(paymentModeId);
+
+        BeanUtils.copyProperties(paymentMode, paymentModeEntityInDb);
+        return paymentModeRepository.save(paymentModeEntityInDb);
+    }
+
+    public void deletePaymentMode(Integer paymentModeId) {
+        Optional<PaymentModeEntity> paymentModeEntityOptional = paymentModeRepository.findById(paymentModeId);
+
+        if (paymentModeEntityOptional.isEmpty())
+            throw new ResourceNotFoundException(String.format("Payment Mode Resource Not Found: %d", paymentModeId));
+
+        paymentModeRepository.deleteById(paymentModeId);
+    }
 }

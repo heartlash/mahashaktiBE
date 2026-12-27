@@ -20,6 +20,22 @@ CREATE TABLE egg_types (
     name VARCHAR NOT NULL
 );
 
+CREATE TABLE additional_revenue_types (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    unit_id INTEGER REFERENCES units(id)
+);
+
+CREATE TABLE egg_stock_change_categories (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE payment_modes (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL
+);
+
 CREATE TABLE material_stock (
     material_id INTEGER PRIMARY KEY REFERENCES materials(id),
     quantity DOUBLE PRECISION NOT NULL,
@@ -29,6 +45,13 @@ CREATE TABLE material_stock (
 );
 
 CREATE TABLE vendors (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    phone_number VARCHAR(20) NOT NULL,
+    address VARCHAR(200) NOT NULL
+);
+
+CREATE TABLE partners (
     id SERIAL PRIMARY KEY,
     name VARCHAR(50) NOT NULL,
     phone_number VARCHAR(20) NOT NULL,
@@ -62,6 +85,7 @@ CREATE TABLE egg_stock (
     egg_type_id INTEGER REFERENCES egg_types(id) NOT NULL,
     count INTEGER NOT NULL,
     remarks VARCHAR NOT NULL,
+    change_category_id INTEGER REFERENCES egg_stock_change_categories(id) NOT NULL,
     date TIMESTAMP NOT NULL,
     created_by VARCHAR(50),
     updated_by VARCHAR(50),
@@ -86,7 +110,7 @@ CREATE TABLE production (
     updated_at TIMESTAMP
 );
 
-CREATE TABLE sale (
+CREATE TABLE egg_sale (
     id UUID PRIMARY KEY,
     egg_type_id INTEGER REFERENCES egg_types(id),
     sold_count INTEGER NOT NULL,
@@ -102,14 +126,41 @@ CREATE TABLE sale (
     created_at TIMESTAMP,
     updated_at TIMESTAMP
 );
- 
+
+CREATE TABLE additional_revenue (
+    id UUID PRIMARY KEY,
+    additional_revenue_type_id INTEGER REFERENCES additional_revenue_types(id) NOT NULL,
+    quantity INTEGER NOT NULL,
+    rate DOUBLE PRECISION NOT NULL,
+    amount DOUBLE PRECISION NOT NULL,
+    vendor_id INTEGER REFERENCES vendors(id),
+    sale_date TIMESTAMP NOT NULL,
+    created_by VARCHAR(50),
+    updated_by VARCHAR(50),
+    created_at TIMESTAMP,
+    updated_at TIMESTAMP
+);
+
 CREATE TABLE payments (
     id UUID PRIMARY KEY,
-    sale_id UUID REFERENCES sale(id),
+    egg_sale_id UUID REFERENCES egg_sale(id),
     amount DOUBLE PRECISION NOT NULL,
     vendor_id INTEGER REFERENCES vendors(id),
     remarks VARCHAR NOT NULL,
     payment_date TIMESTAMP NOT NULL,
+    created_by VARCHAR(50),
+    updated_by VARCHAR(50),
+    created_at TIMESTAMP,
+    updated_at TIMESTAMP
+);
+
+CREATE TABLE partners_payout (
+    id UUID PRIMARY KEY,
+    partner_id INTEGER REFERENCES partners(id) NOT NULL,
+    amount DOUBLE PRECISION NOT NULL,
+    payment_mode INTEGER REFERENCES payment_modes(id),
+    remarks VARCHAR(200),
+    payout_date TIMESTAMP NOT NULL,
     created_by VARCHAR(50),
     updated_by VARCHAR(50),
     created_at TIMESTAMP,
