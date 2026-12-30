@@ -10,6 +10,8 @@ import com.mahashakti.mahashaktiBE.entities.AdditionalRevenueTypeEntity;
 import com.mahashakti.mahashaktiBE.entities.PartnerEntity;
 import com.mahashakti.mahashaktiBE.entities.EggStockChangeCategoryEntity;
 import com.mahashakti.mahashaktiBE.entities.PaymentModeEntity;
+import com.mahashakti.mahashaktiBE.entities.LenderTypeEntity;
+import com.mahashakti.mahashaktiBE.entities.LenderEntity;
 import com.mahashakti.mahashaktiBE.service.DataService;
 import com.mahashakti.mahashaktiBE.utils.Helper;
 import com.mahashakti.mahashaktiBe.api.DataApi;
@@ -257,6 +259,46 @@ public class DataController implements DataApi {
 
         MahashaktiResponse mahashaktiResponse
                 = Helper.createResponse("MSBE200", "Payment Mode Fetched", "SUCCESS", paymentModeEntity);
+
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> getDataLenderTypes() {
+        List<LenderTypeEntity> lenderTypeEntityList = dataService.getLenderTypes();
+
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE200", "Lender Types Fetched", "SUCCESS", lenderTypeEntityList);
+
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> getDataLenderTypesLenderTypeId(Integer lenderTypeId) {
+        LenderTypeEntity lenderTypeEntity = dataService.getLenderTypeById(lenderTypeId);
+
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE200", "Lender Type Fetched", "SUCCESS", lenderTypeEntity);
+
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> getDataLenders() {
+        List<LenderEntity> lenderEntityList = dataService.getLenders();
+
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE200", "Lenders Fetched", "SUCCESS", lenderEntityList);
+
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> getDataLendersLenderId(Integer lenderId) {
+        LenderEntity lenderEntity = dataService.getLenderById(lenderId);
+
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE200", "Lender Fetched", "SUCCESS", lenderEntity);
 
         return new ResponseEntity<>(mahashaktiResponse, HttpStatus.OK);
     }

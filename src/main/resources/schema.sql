@@ -36,6 +36,17 @@ CREATE TABLE payment_modes (
     name VARCHAR(100) NOT NULL
 );
 
+CREATE TABLE lender_types (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE lenders (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    lender_type_id INTEGER REFERENCES lender_types(id) NOT NULL
+);
+
 CREATE TABLE material_stock (
     material_id INTEGER PRIMARY KEY REFERENCES materials(id),
     quantity DOUBLE PRECISION NOT NULL,
@@ -158,9 +169,22 @@ CREATE TABLE partners_payout (
     id UUID PRIMARY KEY,
     partner_id INTEGER REFERENCES partners(id) NOT NULL,
     amount DOUBLE PRECISION NOT NULL,
-    payment_mode INTEGER REFERENCES payment_modes(id),
+    payment_mode_id INTEGER REFERENCES payment_modes(id),
     remarks VARCHAR(200),
     payout_date TIMESTAMP NOT NULL,
+    created_by VARCHAR(50),
+    updated_by VARCHAR(50),
+    created_at TIMESTAMP,
+    updated_at TIMESTAMP
+);
+
+CREATE TABLE loan_repayment (
+    id UUID PRIMARY KEY,
+    lender_id INTEGER REFERENCES lenders(id) NOT NULL,
+    amount DOUBLE PRECISION NOT NULL,
+    payment_date TIMESTAMP NOT NULL,
+    payment_mode_id INTEGER REFERENCES payment_modes(id),
+    remarks VARCHAR(200),
     created_by VARCHAR(50),
     updated_by VARCHAR(50),
     created_at TIMESTAMP,

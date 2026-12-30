@@ -1092,6 +1092,103 @@ paths:
               schema:
                 $ref: '#/components/schemas/MahashaktiResponse'
       operationId: delete-additional-revenue
+  /loan-repayment:
+    get:
+      summary: Loan Repayments
+      tags:
+        - LoanRepayment
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: get-loan-repayments
+      parameters:
+        - schema:
+            type: string
+            format: date
+          in: query
+          name: startDate
+          required: true
+        - schema:
+            type: string
+            format: date
+          in: query
+          name: endDate
+          required: true
+        - schema:
+            type: integer
+          in: query
+          name: lenderId
+    post:
+      summary: Loan Repayment
+      tags:
+        - LoanRepayment
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: post-loan-repayment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoanRepayment'
+    parameters: []
+  '/loan-repayment/{loanRepaymentId}':
+    parameters:
+      - schema:
+          type: string
+          format: uuid
+        name: loanRepaymentId
+        in: path
+        required: true
+    get:
+      summary: Loan Repayment by Id
+      tags:
+        - LoanRepayment
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: get-loan-repayment-by-id
+    put:
+      summary: Loan Repayment
+      tags:
+        - LoanRepayment
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: put-loan-repayment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoanRepayment'
+    delete:
+      summary: Loan Repayment
+      tags:
+        - LoanRepayment
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: delete-loan-repayment
   /partners-payout:
     get:
       summary: Partners Payouts
@@ -2235,6 +2332,116 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/PaymentMode'
+  /admin/lender-type:
+    post:
+      summary: Add Lender Type
+      tags:
+        - Admin
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: post-admin-add-lender-type
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LenderType'
+    parameters: []
+  '/admin/lender-type/{lenderTypeId}':
+    parameters:
+      - schema:
+          type: integer
+        name: lenderTypeId
+        in: path
+        required: true
+    delete:
+      summary: Lender Type
+      tags:
+        - Admin
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: delete-admin-lender-type-lenderTypeId
+    put:
+      summary: Lender Type
+      tags:
+        - Admin
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: put-admin-lender-type-lenderTypeId
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LenderType'
+  /admin/lender:
+    post:
+      summary: Add Lender
+      tags:
+        - Admin
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: post-admin-add-lender
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Lender'
+    parameters: []
+  '/admin/lender/{lenderId}':
+    parameters:
+      - schema:
+          type: integer
+        name: lenderId
+        in: path
+        required: true
+    delete:
+      summary: Lender
+      tags:
+        - Admin
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: delete-admin-lender-lenderId
+    put:
+      summary: Lender
+      tags:
+        - Admin
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: put-admin-lender-lenderId
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Lender'
   /admin/partner:
     post:
       summary: Add Partner
@@ -2668,6 +2875,72 @@ paths:
       - schema:
           type: integer
         name: paymentModeId
+        in: path
+        required: true
+  /data/lender-types:
+    get:
+      summary: Lender Types
+      tags:
+        - Data
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: get-data-lender-types
+    parameters: []
+  '/data/lender-types/{lenderTypeId}':
+    get:
+      summary: Lender Type By Id
+      tags:
+        - Data
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: get-data-lender-types-lenderTypeId
+    parameters:
+      - schema:
+          type: integer
+        name: lenderTypeId
+        in: path
+        required: true
+  /data/lenders:
+    get:
+      summary: Lenders
+      tags:
+        - Data
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: get-data-lenders
+    parameters: []
+  '/data/lenders/{lenderId}':
+    get:
+      summary: Lender By Id
+      tags:
+        - Data
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MahashaktiResponse'
+      operationId: get-data-lenders-lenderId
+    parameters:
+      - schema:
+          type: integer
+        name: lenderId
         in: path
         required: true
   /data/partners:
@@ -3133,6 +3406,65 @@ components:
         name:
           type: string
           minLength: 1
+    LenderType:
+      title: LenderType
+      type: object
+      required:
+        - name
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          minLength: 1
+    Lender:
+      title: Lender
+      type: object
+      required:
+        - name
+        - lenderTypeId
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          minLength: 1
+        lenderTypeId:
+          type: integer
+    LoanRepayment:
+      title: LoanRepayment
+      type: object
+      required:
+        - lenderId
+        - amount
+        - paymentDate
+      properties:
+        id:
+          type: string
+          format: uuid
+        lenderId:
+          type: integer
+        amount:
+          type: number
+          minimum: 1
+        paymentDate:
+          type: string
+          format: date
+        paymentModeId:
+          type: integer
+        remarks:
+          type: string
+        createdBy:
+          type: string
+          minLength: 1
+        updatedBy:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
     EggSale:
       title: EggSale
       x-stoplight:

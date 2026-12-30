@@ -10,6 +10,8 @@ import com.mahashakti.mahashaktiBE.entities.AdditionalRevenueTypeEntity;
 import com.mahashakti.mahashaktiBE.entities.PartnerEntity;
 import com.mahashakti.mahashaktiBE.entities.EggStockChangeCategoryEntity;
 import com.mahashakti.mahashaktiBE.entities.PaymentModeEntity;
+import com.mahashakti.mahashaktiBE.entities.LenderTypeEntity;
+import com.mahashakti.mahashaktiBE.entities.LenderEntity;
 import com.mahashakti.mahashaktiBE.service.AdminService;
 import com.mahashakti.mahashaktiBE.utils.Helper;
 import com.mahashakti.mahashaktiBe.api.AdminApi;
@@ -24,7 +26,8 @@ import com.mahashakti.mahashaktiBe.model.AdditionalRevenueType;
 import com.mahashakti.mahashaktiBe.model.Partner;
 import com.mahashakti.mahashaktiBe.model.EggStockChangeCategory;
 import com.mahashakti.mahashaktiBe.model.PaymentMode;
-
+import com.mahashakti.mahashaktiBe.model.LenderType;
+import com.mahashakti.mahashaktiBe.model.Lender;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -258,6 +261,55 @@ public class AdminController implements AdminApi {
         adminService.deletePaymentMode(paymentModeId);
         MahashaktiResponse mahashaktiResponse
                 = Helper.createResponse("MSBE200", "Payment Mode DELETED", "SUCCESS", null);
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> postAdminAddLenderType(LenderType lenderType) {
+        LenderTypeEntity lenderTypeEntity = adminService.addLenderType(lenderType);
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE201", "Lender Type ADDED", "SUCCESS", lenderTypeEntity);
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.CREATED);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> putAdminLenderTypeLenderTypeId(
+            Integer lenderTypeId, LenderType lenderType) {
+        LenderTypeEntity lenderTypeEntity = adminService.updateLenderType(lenderTypeId, lenderType);
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE202", "Lender Type UPDATED", "SUCCESS", lenderTypeEntity);
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.ACCEPTED);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> deleteAdminLenderTypeLenderTypeId(Integer lenderTypeId) {
+        adminService.deleteLenderType(lenderTypeId);
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE200", "Lender Type DELETED", "SUCCESS", null);
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> postAdminAddLender(Lender lender) {
+        LenderEntity lenderEntity = adminService.addLender(lender);
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE201", "Lender ADDED", "SUCCESS", lenderEntity);
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.CREATED);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> putAdminLenderLenderId(Integer lenderId, Lender lender) {
+        LenderEntity lenderEntity = adminService.updateLender(lenderId, lender);
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE202", "Lender UPDATED", "SUCCESS", lenderEntity);
+        return new ResponseEntity<>(mahashaktiResponse, HttpStatus.ACCEPTED);
+    }
+
+    @Override
+    public ResponseEntity<MahashaktiResponse> deleteAdminLenderLenderId(Integer lenderId) {
+        adminService.deleteLender(lenderId);
+        MahashaktiResponse mahashaktiResponse
+                = Helper.createResponse("MSBE200", "Lender DELETED", "SUCCESS", null);
         return new ResponseEntity<>(mahashaktiResponse, HttpStatus.OK);
     }
 }

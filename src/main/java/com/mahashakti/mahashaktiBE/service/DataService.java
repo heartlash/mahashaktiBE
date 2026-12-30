@@ -11,6 +11,8 @@ import com.mahashakti.mahashaktiBE.entities.AdditionalRevenueTypeEntity;
 import com.mahashakti.mahashaktiBE.entities.PartnerEntity;
 import com.mahashakti.mahashaktiBE.entities.EggStockChangeCategoryEntity;
 import com.mahashakti.mahashaktiBE.entities.PaymentModeEntity;
+import com.mahashakti.mahashaktiBE.entities.LenderTypeEntity;
+import com.mahashakti.mahashaktiBE.entities.LenderEntity;
 import com.mahashakti.mahashaktiBE.exception.MismatchException;
 import com.mahashakti.mahashaktiBE.exception.ResourceNotFoundException;
 import com.mahashakti.mahashaktiBE.repository.MaterialRepository;
@@ -24,6 +26,8 @@ import com.mahashakti.mahashaktiBE.repository.AdditionalRevenueTypeRepository;
 import com.mahashakti.mahashaktiBE.repository.PartnerRepository;
 import com.mahashakti.mahashaktiBE.repository.EggStockChangeCategoryRepository;
 import com.mahashakti.mahashaktiBE.repository.PaymentModeRepository;
+import com.mahashakti.mahashaktiBE.repository.LenderTypeRepository;
+import com.mahashakti.mahashaktiBE.repository.LenderRepository;
 import com.mahashakti.mahashaktiBe.model.Vendor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.BeanUtils;
@@ -47,6 +51,8 @@ public class DataService {
     private final PartnerRepository partnerRepository;
     private final EggStockChangeCategoryRepository eggStockChangeCategoryRepository;
     private final PaymentModeRepository paymentModeRepository;
+    private final LenderTypeRepository lenderTypeRepository;
+    private final LenderRepository lenderRepository;
 
 
     public List<MaterialEntity> getMaterials() {
@@ -203,6 +209,30 @@ public class DataService {
             throw new ResourceNotFoundException(
                     String.format("Payment Mode Resource Not Found: %d", paymentModeId));
         return paymentModeEntityOptional.get();
+    }
+
+    public List<LenderTypeEntity> getLenderTypes() {
+        return lenderTypeRepository.findAll();
+    }
+
+    public LenderTypeEntity getLenderTypeById(Integer lenderTypeId) {
+        Optional<LenderTypeEntity> lenderTypeEntityOptional = lenderTypeRepository.findById(lenderTypeId);
+        if (lenderTypeEntityOptional.isEmpty())
+            throw new ResourceNotFoundException(
+                    String.format("Lender Type Resource Not Found: %d", lenderTypeId));
+        return lenderTypeEntityOptional.get();
+    }
+
+    public List<LenderEntity> getLenders() {
+        return lenderRepository.findAll();
+    }
+
+    public LenderEntity getLenderById(Integer lenderId) {
+        Optional<LenderEntity> lenderEntityOptional = lenderRepository.findById(lenderId);
+        if (lenderEntityOptional.isEmpty())
+            throw new ResourceNotFoundException(
+                    String.format("Lender Resource Not Found: %d", lenderId));
+        return lenderEntityOptional.get();
     }
 
 }

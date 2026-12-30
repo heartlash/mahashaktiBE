@@ -42,7 +42,7 @@ public class WebSecurityConfiguration {
                     registry.requestMatchers("/admin/**").hasRole("ADMIN");
                     registry.requestMatchers("/egg-sale/**").hasAnyRole("ADMIN", "OWNER", "SUPERVISOR");
                     registry.requestMatchers("/additional-revenue/**").hasAnyRole("ADMIN", "OWNER", "SUPERVISOR");
-                    registry.requestMatchers("/partners-payout/**").hasAnyRole("ADMIN", "OWNER", "SUPERVISOR");
+                    registry.requestMatchers("/partners-payout/**").hasAnyRole("ADMIN", "OWNER");
                     registry.requestMatchers(HttpMethod.POST,"/production/**").hasAnyRole("ADMIN", "OWNER", "SUPERVISOR");
                     registry.requestMatchers(HttpMethod.PUT,"/production/**").hasAnyRole("ADMIN", "OWNER", "SUPERVISOR");
                     registry.requestMatchers(HttpMethod.DELETE,"/production/**").hasAnyRole("ADMIN", "OWNER", "SUPERVISOR");

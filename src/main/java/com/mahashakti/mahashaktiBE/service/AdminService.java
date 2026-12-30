@@ -9,6 +9,8 @@ import com.mahashakti.mahashaktiBE.entities.AdditionalRevenueTypeEntity;
 import com.mahashakti.mahashaktiBE.entities.PartnerEntity;
 import com.mahashakti.mahashaktiBE.entities.EggStockChangeCategoryEntity;
 import com.mahashakti.mahashaktiBE.entities.PaymentModeEntity;
+import com.mahashakti.mahashaktiBE.entities.LenderTypeEntity;
+import com.mahashakti.mahashaktiBE.entities.LenderEntity;
 import com.mahashakti.mahashaktiBE.exception.InvalidDataStateException;
 import com.mahashakti.mahashaktiBE.exception.MismatchException;
 import com.mahashakti.mahashaktiBE.exception.ResourceNotFoundException;
@@ -23,6 +25,8 @@ import com.mahashakti.mahashaktiBE.repository.PartnersPayoutRepository;
 import com.mahashakti.mahashaktiBE.repository.EggStockChangeCategoryRepository;
 import com.mahashakti.mahashaktiBE.repository.PaymentModeRepository;
 import com.mahashakti.mahashaktiBE.repository.EggStockRepository;
+import com.mahashakti.mahashaktiBE.repository.LenderTypeRepository;
+import com.mahashakti.mahashaktiBE.repository.LenderRepository;
 import com.mahashakti.mahashaktiBe.model.Material;
 import com.mahashakti.mahashaktiBe.model.OperationalExpenseItem;
 import com.mahashakti.mahashaktiBe.model.Unit;
@@ -32,6 +36,8 @@ import com.mahashakti.mahashaktiBe.model.AdditionalRevenueType;
 import com.mahashakti.mahashaktiBe.model.Partner;
 import com.mahashakti.mahashaktiBe.model.EggStockChangeCategory;
 import com.mahashakti.mahashaktiBe.model.PaymentMode;
+import com.mahashakti.mahashaktiBe.model.LenderType;
+import com.mahashakti.mahashaktiBe.model.Lender;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
@@ -56,6 +62,8 @@ public class AdminService {
     private final EggStockChangeCategoryRepository eggStockChangeCategoryRepository;
     private final PaymentModeRepository paymentModeRepository;
     private final EggStockRepository eggStockRepository;
+    private final LenderTypeRepository lenderTypeRepository;
+    private final LenderRepository lenderRepository;
     private final DataService dataService;
 
 
@@ -349,5 +357,49 @@ public class AdminService {
             throw new ResourceNotFoundException(String.format("Payment Mode Resource Not Found: %d", paymentModeId));
 
         paymentModeRepository.deleteById(paymentModeId);
+    }
+
+    public LenderTypeEntity addLenderType(LenderType lenderType) {
+        LenderTypeEntity lenderTypeEntity = new LenderTypeEntity();
+        BeanUtils.copyProperties(lenderType, lenderTypeEntity);
+        return lenderTypeRepository.save(lenderTypeEntity);
+    }
+
+    public LenderTypeEntity updateLenderType(Integer lenderTypeId, LenderType lenderType) {
+        if (!lenderTypeId.equals(lenderType.getId()))
+            throw new MismatchException("Lender Type ID Mismatch in Put Request");
+
+        LenderTypeEntity lenderTypeEntityInDb = dataService.getLenderTypeById(lenderTypeId);
+
+        BeanUtils.copyProperties(lenderType, lenderTypeEntityInDb);
+        return lenderTypeRepository.save(lenderTypeEntityInDb);
+    }
+
+    public void deleteLenderType(Integer lenderTypeId) {
+        dataService.getLenderTypeById(lenderTypeId);
+        lenderTypeRepository.deleteById(lenderTypeId);
+    }
+
+    public LenderEntity addLender(Lender lender) {
+        LenderEntity lenderEntity = new LenderEntity();
+        BeanUtils.copyProperties(lender, lenderEntity, "lenderType");
+        lenderEntity.setLenderType(dataService.getLenderTypeById(lender.getLenderTypeId()));
+        return lenderRepository.save(lenderEntity);
+    }
+
+    public LenderEntity updateLender(Integer lenderId, Lender lender) {
+        if (!lenderId.equals(lender.getId()))
+            throw new MismatchException("Lender ID Mismatch in Put Request");
+
+        LenderEntity lenderEntityInDb = dataService.getLenderById(lenderId);
+
+        BeanUtils.copyProperties(lender, lenderEntityInDb, "lenderType");
+        lenderEntityInDb.setLenderType(dataService.getLenderTypeById(lender.getLenderTypeId()));
+        return lenderRepository.save(lenderEntityInDb);
+    }
+
+    public void deleteLender(Integer lenderId) {
+        dataService.getLenderById(lenderId);
+        lenderRepository.deleteById(lenderId);
     }
 }
